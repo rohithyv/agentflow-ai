@@ -40,7 +40,35 @@ The deployed sample demo also flagged a missing colon, parsed the corrected func
 
 ## Architecture
 
-React and Vite serve a static dashboard on Vercel Hobby. A TypeScript state machine coordinates the agents, records the timeline, and runs Lezer’s Python parser on the input and proposed changes. A syntax failure triggers one repair retry. A second failure blocks export. No backend or database is required.
+Vercel Hobby serves the static Vite build. The React dashboard, agent workflow, and syntax checks run in your browser without a backend or database.
+
+```mermaid
+flowchart TD
+    UI["React dashboard · Python input"]
+    UI -->|Sample demo| Demo["Preset responses"]
+    UI -->|Live AI| Live["WebLLM · Qwen2.5-Coder via WebGPU"]
+    Demo --> State["TypeScript state machine"]
+    Live --> State
+    State --> Input["Lezer parses the original code"]
+    Input --> Planner --> Tester --> Developer
+    Developer --> Check{"Lezer accepts the fix?"}
+    Check -->|First failure| Developer
+    Check -->|Second failure| Block["Code export blocked"]
+    Check -->|Yes| Reviewer
+    Reviewer --> Compare["Compare original and proposed code"]
+    Compare -->|Human approval| Download["Download Python file"]
+    Reviewer -.-> Report["Download analysis report"]
+    Block -.-> Report
+
+    classDef agent fill:#312e81,stroke:#a5b4fc,color:#fff
+    classDef success fill:#065f46,stroke:#6ee7b7,color:#fff
+    classDef blocked fill:#881337,stroke:#fda4af,color:#fff
+    class Planner,Tester,Developer,Reviewer agent
+    class Download success
+    class Block blocked
+```
+
+The state machine records each agent’s output in the timeline. A failed syntax check allows one repair retry. You can download the analysis report even if the second attempt fails.
 
 **Limitations** — The parser can miss invalid Python. A syntax pass does not establish correctness or safety. The small model can misdiagnose bugs. Inspect each change before using it.
 
