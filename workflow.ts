@@ -14,7 +14,7 @@ average = calculate_average(scores)
 print(f"Average: {average}")`,
     plan: 'Check the divisor and define a result for empty input.',
     bug: 'An empty list sets count to zero. Division raises ZeroDivisionError.',
-    fix: '    if not numbers:\n        return 0.0\n',
+    fix: (code: string) => code.replace('    total = sum(numbers)', '    if not numbers:\n        return 0.0\n    total = sum(numbers)'),
     review: 'The guard returns 0.0 for empty input. Confirm that zero is the intended default.'
   },
   {
@@ -22,14 +22,16 @@ print(f"Average: {average}")`,
     source: 'def double(value)\n    return value * 2\n\nprint(double(4))',
     plan: 'Inspect the function header and preserve the calculation.',
     bug: 'The function definition needs a colon before the body.',
-    fix: ':', review: 'The header now ends with a colon. The multiplication is unchanged.'
+    fix: (code: string) => code.replace('def double(value)', 'def double(value):'),
+    review: 'The header now ends with a colon. The multiplication is unchanged.'
   },
   {
     title: 'Off-by-one index',
     source: 'def show_items(items):\n    for i in range(len(items) + 1):\n        print(items[i])',
     plan: 'Compare the loop bounds with the valid list indices.',
     bug: 'The last iteration accesses items[len(items)], raising IndexError.',
-    fix: '', review: 'The exclusive bound now stops the loop before the first invalid index.'
+    fix: (code: string) => code.replace('range(len(items) + 1)', 'range(len(items))'),
+    review: 'The exclusive bound now stops the loop before the first invalid index.'
   }
 ]
 
@@ -55,8 +57,7 @@ export const demo: Agent = async (role, {source}) => {
   switch (role) {
     case 'Planner': return s.plan
     case 'Tester': return s.bug
-    case 'Developer': return source.includes('calculate_average') ? source.replace('\n', '\n'+s.fix)
-      : source.includes('double') ? source.replace(')\n', ')'+s.fix+'\n') : source.replace(' + 1', s.fix)
+    case 'Developer': return s.fix(s.source)
     case 'Reviewer': return s.review
   }
 }
