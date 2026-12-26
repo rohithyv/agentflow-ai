@@ -31,3 +31,7 @@ React and Vite serve a static dashboard on Vercel Hobby. A TypeScript state mach
 ## Run locally
 
 Use Node.js 24. From the project directory, run `npm ci` and `npm run dev`, then open the printed URL. Run `npm test` for workflow tests and `npm run build` to generate the static site in `dist/`.
+
+## Deployment
+
+Each push to `main` triggers a Vercel Hobby build. When the build succeeds, Vercel updates the [live demo](https://agentflow-ai-jet-psi.vercel.app/).
