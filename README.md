@@ -4,6 +4,8 @@
 
 Paste a short Python snippet, inspect the four agents’ findings, and compare the proposed fix with the original. Download the analysis report or approve the patch to save a Python file. AgentFlow never executes submitted or generated Python.
 
+![AgentFlow AI sample dashboard showing four agents reviewing an empty-list bug and a side-by-side Python fix](dashboard.jpg)
+
 ## Try it
 
 - **Sample demo** offers three preset reviews with real syntax checks. No model download is needed.
