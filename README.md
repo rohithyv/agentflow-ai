@@ -40,6 +40,17 @@ React and Vite serve a static dashboard on Vercel Hobby. A TypeScript state mach
 
 **Limitations** — The parser can miss invalid Python. A syntax pass does not establish correctness or safety. The small model can misdiagnose bugs. Inspect each change before using it.
 
+## Security
+
+GitHub monitors the AgentFlow AI repository. These checks do not analyze Python snippets pasted into the dashboard.
+
+- **Dependabot** flags known dependency vulnerabilities and opens pull requests for available fixes. It also checks npm packages and GitHub Actions for updates weekly.
+- **CodeQL** scans JavaScript, TypeScript, and GitHub Actions workflows for potential vulnerabilities.
+- **Secret scanning** alerts maintainers when it detects supported credential patterns in repository history.
+- **Push protection** can block pushes containing recognized secrets before they reach the repository.
+
+[Report a vulnerability privately](https://github.com/rohithyv/agentflow-ai/security/advisories/new) or read the [security policy](SECURITY.md) for reporting guidance.
+
 ## Run locally
 
 Use Node.js 24. From the project directory, run `npm ci` and `npm run dev`, then open the printed URL. Run `npm test` for workflow tests and `npm run build` to generate the static site in `dist/`.
