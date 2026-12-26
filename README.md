@@ -1,6 +1,7 @@
 # AgentFlow AI
 
 [![CI](https://github.com/rohithyv/agentflow-ai/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rohithyv/agentflow-ai/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/rohithyv/agentflow-ai?style=flat&label=release&color=6741D9)](https://github.com/rohithyv/agentflow-ai/releases/latest)
 [![MIT License](https://img.shields.io/badge/License-MIT-087F71?style=flat)](LICENSE)
 [![Live demo on Vercel](https://img.shields.io/badge/Live_demo-Vercel-6741D9?style=flat&logo=vercel&logoColor=white)](https://agentflow-ai-jet-psi.vercel.app/)
 ![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
