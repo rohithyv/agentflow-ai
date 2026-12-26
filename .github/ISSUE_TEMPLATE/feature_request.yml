@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an improvement to AgentFlow AI and explain who it would help.
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check [existing requests](https://github.com/rohithyv/agentflow-ai/issues) for similar ideas.
+        Use public examples and leave out private code or personal information.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe who is affected and where the current workflow gets in the way.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should it work?
+      description: Walk through the change from the user's perspective.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: How would we know it works?
+      description: Give a concrete example of a successful outcome.
+      placeholder: I can copy the review summary as Markdown and paste it into a pull request without reformatting it.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives and trade-offs
+      description: Share any workarounds or considerations for privacy, accessibility, browser support, or offline use.

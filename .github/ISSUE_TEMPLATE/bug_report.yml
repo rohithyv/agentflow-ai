@@ -1,0 +1,57 @@
+name: Bug report
+description: Report unexpected behavior in the dashboard or review workflow.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please [search existing issues](https://github.com/rohithyv/agentflow-ai/issues) first.
+        This report is public. Remove secrets, personal information, and private code.
+        [Report security vulnerabilities privately](https://github.com/rohithyv/agentflow-ai/security/advisories/new).
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Where did the problem occur?
+      options:
+        - Sample demo
+        - Live AI
+        - Both modes
+        - Outside a review or unsure
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start with the live site or local setup. Name the sample if you used one.
+      placeholder: |
+        1. Open the live demo and select Missing colon.
+        2. Run the demo.
+        3. Compare the original and proposed code.
+    validations:
+      required: true
+  - type: textarea
+    id: snippet
+    attributes:
+      label: Minimal Python example
+      description: If relevant, share a short example using synthetic data.
+      render: python
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the affected agent or control, any exact error message, and how often this happens.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your browser version and operating system. For model loading issues, add the WebGPU status if available. For local builds, include the commit or version.
