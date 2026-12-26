@@ -2,13 +2,11 @@
 
 ## Reporting a vulnerability
 
-**Keep vulnerability details out of public issues and pull requests.** This includes reproduction steps, screenshots, logs, and affected code.
+[**Report a vulnerability privately on GitHub**](https://github.com/rohithyv/agentflow-ai/security/advisories/new)
 
-If GitHub offers **Report a vulnerability** on the [Security page](https://github.com/rohithyv/agentflow-ai/security), use that private form. Otherwise, [request a private reporting channel](https://github.com/rohithyv/agentflow-ai/issues/new?title=Private%20security%20contact%20request). The request is public. Use only the following message and wait for the repository maintainer to confirm a private channel.
+Sign in to GitHub to send a private report to the maintainers. Keep vulnerability details, including screenshots, logs, and affected code, out of public issues and pull requests.
 
-> I would like to report a security concern privately. How should I contact the maintainer?
-
-Once you have a private channel, include the following where relevant.
+Include these details in your private report where relevant.
 
 - The affected release, commit, or deployment URL and the date you observed the issue.
 - The browser, operating system, and mode you used (Sample demo or Live AI).
