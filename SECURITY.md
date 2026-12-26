@@ -21,6 +21,15 @@ Report unexpected disclosure of submitted code, execution of untrusted content, 
 
 For an incorrect suggestion or missed syntax error with no security impact, follow the [bug reporting guide](CONTRIBUTING.md#report-a-bug).
 
+## Active GitHub protections
+
+These checks cover the AgentFlow AI repository. They do not scan Python snippets you paste into the dashboard.
+
+- **Dependabot** alerts maintainers to known vulnerabilities in dependencies and opens security update pull requests when a fix is available. Separately, [weekly version checks](.github/dependabot.yml) run every Monday for npm packages and GitHub Actions. The schedule excludes major `@types/node` upgrades to keep the declarations aligned with Node.js 24.
+- **CodeQL** analyzes JavaScript, TypeScript, and GitHub Actions workflows for potential vulnerabilities. GitHub runs the default query suite on pushes to `main`, on eligible pull requests, and weekly. [View CodeQL runs](https://github.com/rohithyv/agentflow-ai/actions/workflows/github-code-scanning/codeql).
+- **Secret scanning** checks repository history for supported credential patterns and alerts maintainers to potential exposures.
+- **Push protection** can block a push that contains a supported secret. If GitHub blocks your push, remove the secret from every affected commit before retrying.
+
 ## Reviewing code safely
 
 - **Protect sensitive input.** Live AI downloads model assets and runs inference in the browser. Use sanitized snippets and inspect reports before sharing them. Agent responses can repeat parts of your input.
