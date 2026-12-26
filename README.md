@@ -14,6 +14,10 @@
 
 Paste a short Python snippet, inspect the four agents’ findings, and compare the proposed fix with the original. Download the analysis report or approve the patch to save a Python file. AgentFlow never executes submitted or generated Python.
 
+> **[What’s new in v1.1.0](https://github.com/rohithyv/agentflow-ai/releases/tag/v1.1.0)**
+>
+> Regression tests now verify the exact edits in all three sample repairs. This release also adds CodeQL scans and Dependabot security updates, and upgrades the build tools to TypeScript 7 and Vite 8.
+
 ![AgentFlow AI sample dashboard showing four agents reviewing an empty-list bug and a side-by-side Python fix](dashboard.jpg)
 
 ## Try it
