@@ -9,7 +9,7 @@
 ![Vite](https://img.shields.io/badge/Vite-5941A9?style=flat&logo=vite&logoColor=FFD62E)
 ![WebLLM with WebGPU](https://img.shields.io/badge/WebLLM-WebGPU-087F71?style=flat)
 
-**Python code review and repair in your browser** · [Changelog](CHANGELOG.md)
+**Python code review and repair in your browser** · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 Paste a short Python snippet, inspect the four agents’ findings, and compare the proposed fix with the original. Download the analysis report or approve the patch to save a Python file. AgentFlow never executes submitted or generated Python.
 
