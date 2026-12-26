@@ -1,6 +1,12 @@
 # AgentFlow AI
 
-[Try the live demo](https://agentflow-ai-jet-psi.vercel.app/) · Python code review and repair in your browser
+[![Live demo on Vercel](https://img.shields.io/badge/Live_demo-Vercel-6741D9?style=flat&logo=vercel&logoColor=white)](https://agentflow-ai-jet-psi.vercel.app/)
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5941A9?style=flat&logo=vite&logoColor=FFD62E)
+![WebLLM with WebGPU](https://img.shields.io/badge/WebLLM-WebGPU-087F71?style=flat)
+
+**Python code review and repair in your browser**
 
 Paste a short Python snippet, inspect the four agents’ findings, and compare the proposed fix with the original. Download the analysis report or approve the patch to save a Python file. AgentFlow never executes submitted or generated Python.
 
