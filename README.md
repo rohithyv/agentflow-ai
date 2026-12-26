@@ -1,0 +1,33 @@
+# AgentFlow AI
+
+[Try the live demo](https://agentflow-ai-jet-psi.vercel.app/) · Python code review and repair in your browser
+
+Paste a short Python snippet, inspect the four agents’ findings, and compare the proposed fix with the original. Download the analysis report or approve the patch to save a Python file. AgentFlow never executes submitted or generated Python.
+
+## Try it
+
+- **Sample demo** offers three preset reviews with real syntax checks. No model download is needed.
+- **Live AI** loads Qwen2.5-Coder 0.5B (4-bit) through WebLLM on the first run. Use a WebGPU-capable browser with roughly 1 GB of GPU memory plus overhead. The initial download needs internet access. Inference runs locally without an API key.
+
+## What was verified
+
+On the deployed app, Live AI reviewed an `add(a, b)` function whose docstring promised a sum but whose body returned `a - b`.
+
+| Agent | Observed result |
+| --- | --- |
+| Planner | Identified addition as the behavior to check |
+| Tester | Flagged the mismatch between the docstring and subtraction |
+| Developer | Preserved the signature and changed the expression to `a + b` |
+| Reviewer | Confirmed the operator change matched the intended behavior |
+
+The deployed sample demo also flagged a missing colon, parsed the corrected function, and kept the Python download disabled pending approval. Three unit tests passed, covering all samples, a successful retry, and a failed retry that blocks export. The production build passed.
+
+## Architecture
+
+React and Vite serve a static dashboard on Vercel Hobby. A TypeScript state machine coordinates the agents, records the timeline, and runs Lezer’s Python parser on the input and proposed changes. A syntax failure triggers one repair retry. A second failure blocks export. No backend or database is required.
+
+**Limitations** — The parser can miss invalid Python. A syntax pass does not establish correctness or safety. The small model can misdiagnose bugs. Inspect each change before using it.
+
+## Run locally
+
+Use Node.js 24. From the project directory, run `npm ci` and `npm run dev`, then open the printed URL. Run `npm test` for workflow tests and `npm run build` to generate the static site in `dist/`.
