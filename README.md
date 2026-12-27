@@ -175,6 +175,28 @@ kanban
     keyboard[Check keyboard navigation across the dashboard]
 ```
 
+### Roadmap priorities
+
+Start with Python syntax tests because the parser determines whether a repair reaches review. Next, verify that the demo works without WebGPU. Keyboard navigation spans the whole dashboard, so allow more time to check focus order and access to approval and export.
+
+```mermaid
+quadrantChart
+    title Roadmap priorities
+    x-axis Low effort --> High effort
+    y-axis Low impact --> High impact
+    quadrant-1 Plan next
+    quadrant-2 Do first
+    quadrant-3 Fit in as time allows
+    quadrant-4 Defer
+    Python syntax tests: [0.25, 0.82]
+    WebGPU fallback tests: [0.32, 0.62]
+    Keyboard navigation: [0.74, 0.75]
+    Copy report text: [0.24, 0.31]
+    Custom report layouts: [0.74, 0.23]
+```
+
+Positions reflect estimated user impact and implementation effort. The two report enhancements are ideas for later consideration, outside the [proposed schedule](#development-gantt-chart).
+
 ### Development Gantt chart
 
 Both releases shipped on the same day, so the completed phases share a date. Diamonds mark published releases. The January tasks and dates illustrate a possible next iteration and carry no release commitments.
