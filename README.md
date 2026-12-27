@@ -96,6 +96,39 @@ On the deployed app, Live AI reviewed an `add(a, b)` function whose docstring pr
 
 The deployed sample demo also flagged a missing colon, parsed the corrected function, and kept the Python download disabled pending approval. Three unit tests passed, covering all samples, a successful retry, and a failed retry that blocks export. The production build passed.
 
+## Project mind map
+
+```mermaid
+mindmap
+  root((AgentFlow AI))
+    Core features
+      Sample demo and Live AI
+      Side by side code review
+      One repair retry
+      Approval before Python export
+      Analysis report
+    Agents
+      Planner defines the task
+      Tester identifies likely bugs
+      Developer proposes a fix
+      Reviewer assesses the change
+    Technology stack
+      React and TypeScript
+      Vite build
+      Lezer Python parser
+      WebLLM on WebGPU
+    Security
+      Static checks without Python execution
+      Dependabot updates
+      CodeQL scans
+      Secret scanning and push protection
+    Deployment
+      GitHub Actions tests and build
+      Automatic deploys from main
+      Vercel Hobby static hosting
+      Inference in the browser
+```
+
 ## Architecture
 
 Vercel Hobby serves the static Vite build. The React dashboard, agent workflow, and syntax checks run in your browser without a backend or database.
