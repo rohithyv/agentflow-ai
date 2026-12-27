@@ -96,6 +96,29 @@ On the deployed app, Live AI reviewed an `add(a, b)` function whose docstring pr
 
 The deployed sample demo also flagged a missing colon, parsed the corrected function, and kept the Python download disabled pending approval. Three unit tests passed, covering all samples, a successful retry, and a failed retry that blocks export. The production build passed.
 
+## Project strengths
+
+This qualitative assessment uses a five-point scale. A 3 indicates a useful capability with significant constraints, a 4 indicates a strength with known gaps, and a 5 would require broader validation. The ratings reflect engineering judgment. No performance benchmarks or user studies were conducted for this chart.
+
+```mermaid
+radar-beta
+    title AgentFlow AI strengths
+    axis fn["Functionality"], sec["Security"], perf["Performance"]
+    axis ux["Usability"], maint["Maintainability"]
+    curve project["AgentFlow AI"]{4, 4, 3, 4, 4}
+    min 0
+    max 5
+    ticks 5
+```
+
+| Area | Rating | Basis |
+| --- | ---: | --- |
+| Functionality | 4/5 | Four agents review and repair Python. Syntax checks cannot establish that a fix behaves correctly. |
+| Security | 4/5 | Python stays in the browser and never executes. Repository scans add protection, but downloaded fixes still need human review. |
+| Performance | 3/5 | Samples skip the model download. Live AI needs a first-run download and depends on the device’s GPU. |
+| Usability | 4/5 | Preset bugs and side-by-side comparisons make reviews easy to follow. Keyboard navigation still needs verification. |
+| Maintainability | 4/5 | Typed workflow state and CI tests cover repair retries. More parser edge cases remain on the roadmap. |
+
 ## Development timeline
 
 Both [v1.0.0](https://github.com/rohithyv/agentflow-ai/releases/tag/v1.0.0) and [v1.1.0](https://github.com/rohithyv/agentflow-ai/releases/tag/v1.1.0) shipped on December 26, 2026. The timeline groups milestones by development phase. See the [changelog](CHANGELOG.md) for details.
