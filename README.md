@@ -68,7 +68,42 @@ flowchart TD
     class Block blocked
 ```
 
-The state machine records each agent’s output in the timeline. A failed syntax check allows one repair retry. You can download the analysis report even if the second attempt fails.
+### Agent interaction sequence
+
+In Live AI mode, the TypeScript workflow calls each agent in turn and records its response in the timeline. Each agent receives the original Python and any parser diagnostics. Only the Developer revises a rejected proposal, and only a proposal that passes parsing reaches the Reviewer.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant W as Workflow
+    participant P as Planner
+    participant T as Tester
+    participant D as Developer
+    participant R as Reviewer
+
+    W->>W: Parse input with Lezer
+    W->>P: Identify intended behavior
+    P-->>W: Verification task
+    W->>T: Inspect the original code
+    T-->>W: Potential defect
+    W->>D: Request a minimal repair
+    D-->>W: Proposed Python
+    W->>W: Parse the proposal
+
+    opt First proposal fails parsing
+        W->>D: Retry with rejected code and syntax error
+        D-->>W: Revised Python
+        W->>W: Parse the revision
+    end
+
+    alt Proposal passes parsing
+        W->>R: Compare original and proposed code
+        R-->>W: Assessment of the change
+        Note over W,R: The user must approve the fix before downloading Python.
+    else Both attempts fail
+        Note over W,R: Skip review and block code export. The report remains available.
+    end
+```
 
 **Limitations** — The parser can miss invalid Python. A syntax pass does not establish correctness or safety. The small model can misdiagnose bugs. Inspect each change before using it.
 
