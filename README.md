@@ -68,6 +68,63 @@ flowchart TD
     class Block blocked
 ```
 
+### TypeScript class diagram
+
+AgentFlow represents the four agents as roles of one asynchronous function type. The diagram uses UML notation for the types and functions in [workflow.ts](workflow.ts) and [live.ts](live.ts). A question mark marks an optional field.
+
+```mermaid
+classDiagram
+    direction TB
+    class Role {
+        <<union>>
+        Planner
+        Tester
+        Developer
+        Reviewer
+    }
+    class Agent {
+        <<functionType>>
+        (Role role, State state) Promise~string~
+    }
+    class State {
+        <<type>>
+        string source
+        string originalIssue
+        string code
+        Step[] steps
+        Role active?
+        status running | blocked | complete
+    }
+    class Step {
+        <<type>>
+        Role role
+        string text
+        string issue?
+    }
+    class run {
+        <<function>>
+        (source, agent, update) Promise~State~
+    }
+    class demo {
+        <<function>>
+    }
+    class load {
+        <<function>>
+        (progress) Promise~Agent~
+    }
+
+    run ..> Agent : invokes
+    run --> State : updates and returns
+    demo ..|> Agent : preset responses
+    load ..> Agent : provides WebLLM implementation
+    Agent ..> State : reads
+    Agent ..> Role : receives
+    State "1" *-- "0..*" Step : records
+    Step --> Role : identifies
+```
+
+The dashboard passes either `demo` or the function returned by `load()` to `run()`. Each call records a new `Step`, so a repair retry adds a second Developer entry without overwriting the first.
+
 ### Python data flow
 
 In Live AI mode, the original snippet stays in browser memory alongside its syntax diagnostics. The arrows show which data each agent reads or produces. The workflow calls the agents in sequence and keeps their findings separate from the source code.
