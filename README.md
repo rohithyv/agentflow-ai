@@ -118,6 +118,34 @@ timeline
            : TypeScript 7 and Vite 8
 ```
 
+### Development Gantt chart
+
+Both releases shipped on the same day, so the completed phases share a date. Diamonds mark published releases. The January tasks and dates illustrate a possible next iteration and carry no release commitments.
+
+```mermaid
+gantt
+    title AgentFlow AI · Completed work and proposed roadmap
+    dateFormat YYYY-MM-DD
+    axisFormat %b %d
+    tickInterval 2day
+    todayMarker off
+
+    section Launch
+    Browser review and repair     :done, app, 2026-12-26, 1d
+    CI and Vercel deployment      :done, ci, 2026-12-26, 1d
+    v1.0.0 published              :milestone, done, first, 2026-12-26, 0d
+
+    section Security
+    CodeQL and Dependabot         :done, scans, 2026-12-26, 1d
+    Repair regression tests       :done, tests, 2026-12-26, 1d
+    v1.1.0 published              :milestone, done, second, 2026-12-26, 0d
+
+    section Proposed
+    Expand syntax test cases      :parser, 2027-01-04, 2d
+    Test WebGPU fallback behavior :gpu, after parser, 2d
+    Check keyboard navigation     :access, 2027-01-06, 3d
+```
+
 ## Project mind map
 
 ```mermaid
