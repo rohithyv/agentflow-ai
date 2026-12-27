@@ -274,6 +274,40 @@ sequenceDiagram
     end
 ```
 
+### Activity diagram
+
+The initial syntax check gives the agents context, even when the submitted Python has errors. Each proposed repair must pass the parser before the Reviewer sees it. The user decides whether to export the reviewed code.
+
+```mermaid
+flowchart TD
+    Submit([Submit a sample or custom Python]) --> Parse[Check input syntax without running Python]
+    Parse --> Plan[Planner · Define the task]
+    Plan --> Test[Tester · Identify likely defects]
+    Test --> Dev[Developer · Propose a fix]
+    Dev --> Valid{Does the fix parse?}
+    Valid -->|No| Retry{First failed attempt?}
+    Retry -->|Yes| Feedback[Return the rejected fix and parser error]
+    Feedback -->|Retry once| Dev
+    Retry -->|No| Block([Block Python export])
+    Valid -->|Yes| Review[Reviewer · Assess the changes]
+    Review --> Compare[User compares the original and proposed code]
+    Compare --> Approval{User approves the fix?}
+    Approval -->|No| Hold([Keep Python download disabled])
+    Approval -->|Yes| Enable[Enable Python download]
+    Enable -->|User clicks Download| Export([Save corrected.py])
+
+    classDef agent fill:#312e81,stroke:#a5b4fc,color:#fff
+    classDef human fill:#0c4a6e,stroke:#7dd3fc,color:#fff
+    classDef success fill:#065f46,stroke:#6ee7b7,color:#fff
+    classDef blocked fill:#881337,stroke:#fda4af,color:#fff
+    class Plan,Test,Dev,Review agent
+    class Submit,Compare,Approval human
+    class Enable,Export success
+    class Block,Hold blocked
+```
+
+The analysis report (`analysis.txt`) remains available after a completed review or a failed retry, regardless of approval.
+
 ### Workflow states
 
 Each run starts with approval cleared. Only a failed syntax check triggers an automatic retry. A model or agent error ends the run until the user starts another review.
