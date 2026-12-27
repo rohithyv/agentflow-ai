@@ -68,6 +68,44 @@ flowchart TD
     class Block blocked
 ```
 
+### Python data flow
+
+In Live AI mode, the original snippet stays in browser memory alongside its syntax diagnostics. The arrows show which data each agent reads or produces. The workflow calls the agents in sequence and keeps their findings separate from the source code.
+
+```mermaid
+flowchart TD
+    Editor["Python editor"] -->|Original snippet| Parse["Lezer input check"]
+    Parse --> Source[("Original Python + diagnostics")]
+
+    Source --> P["Planner"]
+    Source --> T["Tester"]
+    Source --> D["Developer"]
+    Source --> R["Reviewer"]
+
+    D -->|Proposed Python| Check{"Lezer syntax check"}
+    Check -->|First failure · code and error| D
+    Check -->|Passing proposal| R
+    Check -->|Second failure| Block["Code export blocked"]
+
+    P -.->|Task| Log["Review timeline"]
+    T -.->|Findings| Log
+    Check -.->|Syntax results| Log
+    R -.->|Assessment| Log
+    Log -->|Report download| Report[/"analysis.txt"/]
+
+    R -->|Reviewed proposal| Compare["Original and proposed code"]
+    Compare -->|User approves and downloads| File[/"corrected.py"/]
+
+    classDef agent fill:#312e81,stroke:#a5b4fc,color:#fff
+    classDef output fill:#065f46,stroke:#6ee7b7,color:#fff
+    classDef blocked fill:#881337,stroke:#fda4af,color:#fff
+    class P,T,D,R agent
+    class Report,File output
+    class Block blocked
+```
+
+The report includes agent notes and syntax results, even when code export is blocked. The Python download contains the Developer’s proposal unchanged by the Reviewer. Neither path executes Python.
+
 ### Agent interaction sequence
 
 In Live AI mode, the TypeScript workflow calls each agent in turn and records its response in the timeline. Each agent receives the original Python and any parser diagnostics. Only the Developer revises a rejected proposal, and only a proposal that passes parsing reaches the Reviewer.
