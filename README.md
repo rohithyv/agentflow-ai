@@ -96,6 +96,28 @@ On the deployed app, Live AI reviewed an `add(a, b)` function whose docstring pr
 
 The deployed sample demo also flagged a missing colon, parsed the corrected function, and kept the Python download disabled pending approval. Three unit tests passed, covering all samples, a successful retry, and a failed retry that blocks export. The production build passed.
 
+## Development timeline
+
+Both [v1.0.0](https://github.com/rohithyv/agentflow-ai/releases/tag/v1.0.0) and [v1.1.0](https://github.com/rohithyv/agentflow-ai/releases/tag/v1.1.0) shipped on December 26, 2026. The timeline groups milestones by development phase. See the [changelog](CHANGELOG.md) for details.
+
+```mermaid
+timeline
+    title AgentFlow AI milestones
+    Browser prototype : Four agents review Python
+                      : WebLLM runs locally via WebGPU
+    Delivery automation : Vercel deploys from main
+                        : GitHub Actions tests and builds each change
+    v1.0.0 : First stable release
+           : Syntax checks and one repair retry
+           : Human approval before export
+    Repository security : Private vulnerability reporting
+                        : Dependabot security updates
+                        : CodeQL scans and a sample repair fix
+    v1.1.0 : Security and CI release
+           : Regression tests verify exact repairs
+           : TypeScript 7 and Vite 8
+```
+
 ## Project mind map
 
 ```mermaid
