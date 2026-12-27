@@ -70,7 +70,7 @@ flowchart TD
 
 ### TypeScript class diagram
 
-AgentFlow represents the four agents as roles of one asynchronous function type. The diagram uses UML notation for the types and functions in [workflow.ts](workflow.ts) and [live.ts](live.ts). A question mark marks an optional field.
+AgentFlow represents the four agents as roles of one asynchronous function type. The diagram uses UML notation for the types and functions in [workflow.ts](workflow.ts) and [live.ts](live.ts). A trailing `?` indicates an optional field.
 
 ```mermaid
 classDiagram
@@ -84,7 +84,7 @@ classDiagram
     }
     class Agent {
         <<functionType>>
-        (Role role, State state) Promise~string~
+        agent(role, state) Promise~string~
     }
     class State {
         <<type>>
@@ -101,22 +101,23 @@ classDiagram
         string text
         string issue?
     }
-    class run {
-        <<function>>
-        (source, agent, update) Promise~State~
+    class Workflow {
+        <<module>>
+        run(source, agent, update) Promise~State~
+        syntax(code) string
     }
     class demo {
         <<function>>
     }
-    class load {
-        <<function>>
-        (progress) Promise~Agent~
+    class Live {
+        <<module>>
+        load(progress) Promise~Agent~
     }
 
-    run ..> Agent : invokes
-    run --> State : updates and returns
+    Workflow ..> Agent : invokes
+    Workflow --> State : updates and returns
     demo ..|> Agent : preset responses
-    load ..> Agent : provides WebLLM implementation
+    Live ..> Agent : provides WebLLM implementation
     Agent ..> State : reads
     Agent ..> Role : receives
     State "1" *-- "0..*" Step : records
