@@ -154,6 +154,27 @@ gitGraph TB:
 
 The first four updates branched from `b686c12`. The [TypeScript upgrade](https://github.com/rohithyv/agentflow-ai/pull/6) branched after the [Vite merge](https://github.com/rohithyv/agentflow-ai/pull/5). The [Node type upgrade](https://github.com/rohithyv/agentflow-ai/pull/4) closed without merging.
 
+### Project Kanban board
+
+This snapshot groups features shipped through [v1.1.0](https://github.com/rohithyv/agentflow-ai/releases/tag/v1.1.0), recurring maintenance, and proposed work. The [Gantt chart](#development-gantt-chart) shows a possible schedule for the roadmap.
+
+```mermaid
+kanban
+  shipped[Completed features]
+    agents[Four-agent Python review]
+    inference[Local WebLLM inference and sample demo]
+    repair[Syntax checks and one repair retry]
+    exportCode[Side-by-side comparison and approval before export]
+  ongoing[Ongoing maintenance]
+    ci[Run tests and production builds on pushes and pull requests]
+    scans[Scan code and workflows with CodeQL]
+    updates[Check npm packages and GitHub Actions weekly]
+  roadmap[Proposed roadmap]
+    syntax[Expand Python syntax test cases]
+    fallback[Test sample mode without WebGPU]
+    keyboard[Check keyboard navigation across the dashboard]
+```
+
 ### Development Gantt chart
 
 Both releases shipped on the same day, so the completed phases share a date. Diamonds mark published releases. The January tasks and dates illustrate a possible next iteration and carry no release commitments.
