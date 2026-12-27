@@ -179,6 +179,18 @@ mindmap
       Inference in the browser
 ```
 
+## Language distribution
+
+This snapshot uses the [GitHub Languages API](https://api.github.com/repos/rohithyv/agentflow-ai/languages) for the [source at `207c092`](https://github.com/rohithyv/agentflow-ai/tree/207c092). The legend shows byte counts across 18,885 bytes of source code.
+
+```mermaid
+pie showData
+    title AgentFlow AI source code by language
+    "TypeScript" : 14097
+    "CSS" : 4478
+    "HTML" : 310
+```
+
 ## Architecture
 
 Vercel Hobby serves the static Vite build. The React dashboard, agent workflow, and syntax checks run in your browser without a backend or database.
