@@ -105,6 +105,43 @@ sequenceDiagram
     end
 ```
 
+### Workflow states
+
+Each run starts with approval cleared. Only a failed syntax check triggers an automatic retry. A model or agent error ends the run until the user starts another review.
+
+```mermaid
+stateDiagram-v2
+    [*] --> Ready
+    Ready --> Running : Start review
+
+    state Running {
+        [*] --> Planning
+        Planning --> Testing
+        Testing --> Developing
+        Developing --> Validating : Proposed fix
+        Validating --> Developing : First failure · retry once
+        Validating --> Reviewing : Syntax passes
+    }
+
+    Running --> Failed : Model or agent error
+    Validating --> Blocked : Second failure
+    Reviewing --> Complete : Review finished
+
+    state Complete {
+        [*] --> Pending
+        state "Awaiting human approval" as Pending
+        state "Python download enabled" as Approved
+        Pending --> Approved : User approves
+        Approved --> Pending : User withdraws approval
+    }
+
+    Blocked --> Ready : Edit input
+    Failed --> Ready : Reset
+    Complete --> Ready : Edit input or change mode
+```
+
+The analysis report is available in **Complete** and **Blocked**. Only the approved state enables the Python download. Editing the input, switching modes, or starting a new run clears approval.
+
 **Limitations** — The parser can miss invalid Python. A syntax pass does not establish correctness or safety. The small model can misdiagnose bugs. Inspect each change before using it.
 
 ## Security
