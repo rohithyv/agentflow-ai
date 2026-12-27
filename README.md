@@ -257,6 +257,45 @@ Use Node.js 24. From the project directory, run `npm ci` and `npm run dev`, then
 
 ## Deployment
 
+### Deployment diagram
+
+Vercel Hobby serves the [dashboard](https://agentflow-ai-jet-psi.vercel.app/) over HTTPS. When you run Live AI for the first time, the browser loads WebLLM and downloads the model assets. The four agents share one inference engine on your device.
+
+```mermaid
+flowchart TB
+    subgraph Remote["Remote hosting"]
+        Vercel["Vercel Hobby · Static Vite build"]
+        Models["Model asset hosts"]
+    end
+
+    subgraph Device["User device"]
+        subgraph Browser["Web browser"]
+            UI["React dashboard"]
+            Workflow["TypeScript workflow · Four agents"]
+            Demo["Sample demo · Preset responses"]
+            Engine["WebLLM · Qwen2.5-Coder 0.5B"]
+            API["WebGPU API"]
+
+            UI <-->|Python input and results| Workflow
+            Workflow <-->|Sample demo| Demo
+            Workflow <-->|Live AI| Engine
+            Engine <-->|Compute commands and results| API
+        end
+        GPU["Local GPU"]
+        API <--> GPU
+    end
+
+    Vercel -->|HTML, CSS and JavaScript| UI
+    Models -.->|Model weights and WebAssembly| Engine
+
+    classDef host fill:#312e81,stroke:#a5b4fc,color:#fff
+    classDef compute fill:#065f46,stroke:#6ee7b7,color:#fff
+    class Vercel,Models host
+    class Engine,API,GPU compute
+```
+
+Python snippets and model responses stay in the browser during review. If WebGPU is unavailable, **Sample demo** still runs the syntax checks without downloading a model.
+
 ### CI/CD pipeline
 
 Each push to `main` starts three independent jobs. Vercel publishes the [live demo](https://agentflow-ai-jet-psi.vercel.app/) when its own build succeeds, so production can update while GitHub checks are still running.
