@@ -68,6 +68,43 @@ flowchart TD
     class Block blocked
 ```
 
+### Component diagram
+
+The React dashboard selects an `Agent` implementation and passes it to `run()`. Both modes use the same workflow and syntax validator. Only Live AI loads WebLLM.
+
+```mermaid
+flowchart TB
+    UI["React dashboard · main.tsx<br/>Editor, timeline, comparison and export"]
+
+    subgraph Core["workflow.ts"]
+        Run["Agent workflow · run()<br/>Planner → Tester → Developer → Reviewer"]
+        Syntax["Syntax validator · syntax()"]
+        Agent["Agent function<br/>Role + State → Promise&lt;string&gt;"]
+        Demo["Sample demo · demo"]
+    end
+
+    subgraph Live["live.ts"]
+        Adapter["Live agent · load()<br/>Role prompts and repair context"]
+    end
+
+    UI -->|Python source and selected agent| Run
+    Run -->|State updates| UI
+    Run -->|Source and proposed fixes| Syntax
+    Syntax --> Parser["@lezer/python · Static parser"]
+    Run -->|Calls once per step| Agent
+    Agent -.->|Sample mode| Demo
+    Agent -.->|Live mode| Adapter
+    Adapter -->|Chat completions| Engine["WebLLM · Shared MLCEngine"]
+    Engine --> GPU["WebGPU · Local inference"]
+
+    classDef dashboard fill:#0c4a6e,stroke:#7dd3fc,color:#fff
+    classDef core fill:#312e81,stroke:#a5b4fc,color:#fff
+    classDef runtime fill:#065f46,stroke:#6ee7b7,color:#fff
+    class UI dashboard
+    class Run,Syntax,Agent core
+    class Adapter,Engine,GPU runtime
+```
+
 ### TypeScript class diagram
 
 AgentFlow represents the four agents as roles of one asynchronous function type. The diagram uses UML notation for the types and functions in [workflow.ts](workflow.ts) and [live.ts](live.ts). A trailing `?` indicates an optional field.
