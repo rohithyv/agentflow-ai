@@ -141,6 +141,20 @@ timeline
            : TypeScript 7 and Vite 8
 ```
 
+### Commit growth
+
+The [GitHub commit history through `354d6f6`](https://github.com/rohithyv/agentflow-ai/commits/354d6f657ab2345f3ae4d51172574e619ca9957e/) contains **51 commits**. The busiest hour began at 21:00 UTC on December 26, 2026, with 20 commits.
+
+```mermaid
+xychart-beta
+    title "AgentFlow AI commit growth · Dec 26–27, 2026"
+    x-axis "Hour starting in UTC" ["20:00", "21:00", "22:00", "23:00", "00:00", "01:00", "02:00"]
+    y-axis "Cumulative commits" 0 --> 60
+    line [3, 23, 27, 32, 36, 45, 51]
+```
+
+Each point includes all commits reachable from `main` through the indicated hour, grouped by committer timestamp. The count includes documentation, merged branch commits and merge commits. The final hour ends at the snapshot time of 02:51 UTC.
+
 ### Git history
 
 This graph follows selected commits on [main](https://github.com/rohithyv/agentflow-ai/commits/main/) from the first browser build through v1.1.0. It shows all five Dependabot merges in that period. Branch labels abbreviate the dependency names, and each node shows its short commit hash.
