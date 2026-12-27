@@ -118,6 +118,42 @@ timeline
            : TypeScript 7 and Vite 8
 ```
 
+### Git history
+
+This graph follows selected commits on [main](https://github.com/rohithyv/agentflow-ai/commits/main/) from the first browser build through v1.1.0. It shows all five Dependabot merges in that period. Branch labels abbreviate the dependency names, and each node shows its short commit hash.
+
+```mermaid
+gitGraph TB:
+    commit id: "36d5e53"
+    commit id: "135fb2b"
+    commit id: "454561e" tag: "v1.0.0"
+    commit id: "b686c12"
+    branch setup-node
+    commit id: "6cf6bdf"
+    checkout main
+    branch checkout-action
+    commit id: "c35133b"
+    checkout main
+    branch lucide-react
+    commit id: "c7be857"
+    checkout main
+    branch vite
+    commit id: "e6b8385"
+    checkout main
+    merge setup-node id: "4ec733e"
+    merge checkout-action id: "b5b3f15"
+    merge lucide-react id: "72c4dbd"
+    merge vite id: "16d5a81"
+    branch typescript
+    commit id: "3463f8e"
+    checkout main
+    merge typescript id: "7e374de"
+    commit id: "df9918a"
+    commit id: "3567111" tag: "v1.1.0"
+```
+
+The first four updates branched from `b686c12`. The [TypeScript upgrade](https://github.com/rohithyv/agentflow-ai/pull/6) branched after the [Vite merge](https://github.com/rohithyv/agentflow-ai/pull/5). The [Node type upgrade](https://github.com/rohithyv/agentflow-ai/pull/4) closed without merging.
+
 ### Development Gantt chart
 
 Both releases shipped on the same day, so the completed phases share a date. Diamonds mark published releases. The January tasks and dates illustrate a possible next iteration and carry no release commitments.
