@@ -161,4 +161,34 @@ Use Node.js 24. From the project directory, run `npm ci` and `npm run dev`, then
 
 ## Deployment
 
-Each push to `main` triggers a Vercel Hobby build. When the build succeeds, Vercel updates the [live demo](https://agentflow-ai-jet-psi.vercel.app/).
+### CI/CD pipeline
+
+Each push to `main` starts three independent jobs. Vercel publishes the [live demo](https://agentflow-ai-jet-psi.vercel.app/) when its own build succeeds, so production can update while GitHub checks are still running.
+
+```mermaid
+flowchart TD
+    Push(["Push to main"]) --> CI["GitHub Actions · CI"]
+    Push --> Scan["CodeQL"]
+    Push --> Deploy["Vercel Hobby"]
+
+    CI --> Install["Node.js 24 · npm ci"]
+    Install --> Tests["Run workflow tests"]
+    Tests --> Build["Type-check and build with Vite"]
+    Build --> Result["CI status"]
+
+    Scan --> JS["JavaScript and TypeScript"]
+    Scan --> Actions["GitHub Actions workflows"]
+    JS --> Findings["Code scanning results"]
+    Actions --> Findings
+
+    Deploy --> Vite["Build static site"]
+    Vite -->|Success| Publish["Publish dist/ to production"]
+    Vite -->|Failure| Retain["Keep previous deployment"]
+
+    classDef job fill:#312e81,stroke:#a5b4fc,color:#fff
+    classDef live fill:#065f46,stroke:#6ee7b7,color:#fff
+    class CI,Scan,Deploy job
+    class Publish live
+```
+
+Pull requests also run [CI](.github/workflows/ci.yml). Eligible pull requests receive a [CodeQL scan](https://github.com/rohithyv/agentflow-ai/actions/workflows/github-code-scanning/codeql) and a Vercel preview. CodeQL also runs weekly.
