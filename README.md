@@ -25,6 +25,42 @@ Paste a short Python snippet, inspect the four agents’ findings, and compare t
 - **Sample demo** offers three preset reviews with real syntax checks. No model download is needed.
 - **Live AI** loads Qwen2.5-Coder 0.5B (4-bit) through WebLLM on the first run. Use a WebGPU-capable browser with roughly 1 GB of GPU memory plus overhead. The initial download needs internet access. Inference runs locally without an API key.
 
+### Use case diagram
+
+Choose a sample bug or enter your own Python in Live AI. You can download the analysis report even if the repair fails. Downloading corrected code requires a completed review and your approval.
+
+```mermaid
+flowchart LR
+    User["Developer"]
+    subgraph App["AgentFlow AI"]
+        Analyze(["Analyze Python code"])
+        Detect(["Identify potential bugs"])
+        Repair(["Propose a repair"])
+        Validate(["Check Python syntax"])
+        Compare(["Compare original and proposed code"])
+        Approve(["Approve the reviewed fix"])
+        Export(["Download corrected.py"])
+        Report(["Download analysis.txt"])
+    end
+
+    User --- Analyze
+    User --- Compare
+    User --- Approve
+    User --- Export
+    User --- Report
+    Analyze -.->|includes| Detect
+    Analyze -.->|includes| Repair
+    Repair -.->|includes| Validate
+    Export -.->|requires| Approve
+
+    classDef actor fill:#0c4a6e,stroke:#7dd3fc,color:#fff
+    classDef review fill:#312e81,stroke:#a5b4fc,color:#fff
+    classDef approved fill:#065f46,stroke:#6ee7b7,color:#fff
+    class User actor
+    class Analyze,Detect,Repair,Validate,Compare,Report review
+    class Approve,Export approved
+```
+
 ## What was verified
 
 On the deployed app, Live AI reviewed an `add(a, b)` function whose docstring promised a sum but whose body returned `a - b`.
