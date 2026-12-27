@@ -25,6 +25,28 @@ Paste a short Python snippet, inspect the four agents’ findings, and compare t
 - **Sample demo** offers three preset reviews with real syntax checks. No model download is needed.
 - **Live AI** loads Qwen2.5-Coder 0.5B (4-bit) through WebLLM on the first run. Use a WebGPU-capable browser with roughly 1 GB of GPU memory plus overhead. The initial download needs internet access. Inference runs locally without an API key.
 
+### Developer journey
+
+Imagine reviewing an `add(a, b)` function that subtracts instead of adding. Both expressions pass the syntax check, so the key decision is whether the proposed change matches the function’s intent. The faces illustrate developer confidence in this example, not survey results.
+
+```mermaid
+journey
+    title From a suspected bug to an approved Python file
+    section Submit code
+      Paste the function: 2: Developer
+      Run Live AI: 3: Developer
+    section Investigate
+      Follow the agent timeline: 3: Developer
+      Spot the wrong operator: 4: Developer
+    section Review the fix
+      Check the syntax result: 3: Developer
+      Compare both versions: 4: Developer
+      Confirm the fix adds: 5: Developer
+    section Export
+      Approve the fix: 5: Developer
+      Download corrected.py: 5: Developer
+```
+
 ### Use case diagram
 
 Choose a sample bug or enter your own Python in Live AI. You can download the analysis report even if the repair fails. Downloading corrected code requires a completed review and your approval.
